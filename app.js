@@ -3,7 +3,7 @@
 //
 //  Запустите файл и сверьте вывод в консоли с ожидаемым (см. README.md).
 //  Входные данные заданы явно — при каждом запуске результат должен быть
-//  одинаковым. В программе спрятаны 8 ошибок разных видов.
+//  одинаковым. Разбор восьми исправлений приведён в README.md.
 //
 //  ПРАВИЛО ВОРКШОПА: не угадывать. Сначала докажите причину ошибки
 //  (сообщение / трассировка / расчёт), потом чините.
@@ -16,30 +16,30 @@ const minutesPerTask = 25    // минут на одно задание
 const bonusMinutes = "10"    // бонусные минуты (приходят из настроек)
 
 // 1. Приветствие
-console.log(`Привет, ${userNam}! Подводим итоги сессии.`)
+console.log(`Привет, ${userName}! Подводим итоги сессии.`)
 
 // 2. Первая буква имени
-console.log(`Первая буква имени: ${userName[1]}`)
+console.log(`Первая буква имени: ${userName[0]}`)
 
 // 3. Список выполненных заданий
-for (let i = 1; i < doneTasks; i++ {
+for (let i = 1; i <= doneTasks; i++) {
   console.log(`Задание ${i} — выполнено`)
 }
 
 // 4. Сколько заданий осталось до цели
-const remaining = doneTasks - taskGoal
+const remaining = taskGoal - doneTasks
 console.log(`До цели осталось: ${remaining}`)
 
 // 5. Потрачено времени (с учётом бонуса)
 const totalMinutes = doneTasks * minutesPerTask
-console.log(`Потрачено минут с бонусом: ${totalMinutes + bonusMinutes}`)
+console.log(`Потрачено минут с бонусом: ${totalMinutes + Number(bonusMinutes)}`)
 
 // 6. Прогресс в процентах
-const percent = doneTasks / taskGoal
+const percent = (doneTasks / taskGoal) * 100
 console.log(`Прогресс: ${percent}%`)
 
 // 7. Чётность числа заданий
-if (doneTasks % 2 === 1) {
+if (doneTasks % 2 === 0) {
   console.log("Чётное число заданий")
 } else {
   console.log("Нечётное число заданий")
